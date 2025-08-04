@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { ICounter } from "./ICounter";
 import { ethers } from "ethers";
 
-const contractAddress = "0x48bfe42a98f8ab86af4d9c6581008b46902f88e3";
+// const contractAddress = "0x48bfe42a98f8ab86af4d9c6581008b46902f88e3";
+const contractAddress = "0xdaa982d9a19273b90c565dd5b776581ba1b2a185";
 const provider = new ethers.JsonRpcProvider(process.env.NEXT_PUBLIC_RPC_URL || "");
 const privateKey = process.env.NEXT_PUBLIC_PRIVATE_KEY || "";
 const signer = new ethers.Wallet(privateKey, provider);
@@ -21,7 +22,7 @@ export function DebugContracts() {
 
   const fetchNumber = async () => {
     try {
-      const currentNumber = await contract.number_purvik();
+      const currentNumber = await contract.numberPurvik();
       console.log(currentNumber);
       setNumber(Number(currentNumber));
     } catch (error) {
@@ -70,7 +71,7 @@ export function DebugContracts() {
 
     handleTransaction(
       async () => {
-        const tx = await contract.setNumber(Number(inputNumber));
+        const tx = await contract.setNumberPurvik(Number(inputNumber));
         await tx.wait();
         await fetchNumber();
       },
